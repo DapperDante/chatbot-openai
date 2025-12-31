@@ -3,21 +3,23 @@ import qrcode from "qrcode-terminal";
 import { obtenerRespuestaIA } from "./core/ia.js";
 import { obtenerHistorial, guardarHistorial } from "./core/memoria.js";
 
-const client = new Client({
-	puppeteer: {
-		headless: true,
-		executablePath: "/usr/bin/chromium-browser",
-		args: [
-			"--no-sandbox",
-			"--disable-setuid-sandbox",
-			"--disable-dev-shm-usage",
-			"--disable-accelerated-2d-canvas",
-			"--no-first-run",
-			"--no-zygote",
-			"--disable-gpu",
-		],
-	},
-});
+const client = new Client(
+// 	{
+// 	puppeteer: {
+// 		headless: true,
+// 		executablePath: "/usr/bin/chromium-browser",
+// 		args: [
+// 			"--no-sandbox",
+// 			"--disable-setuid-sandbox",
+// 			"--disable-dev-shm-usage",
+// 			"--disable-accelerated-2d-canvas",
+// 			"--no-first-run",
+// 			"--no-zygote",
+// 			"--disable-gpu",
+// 		],
+// 	},
+// }
+);
 
 client.on("qr", qr => {
 	qrcode.generate(qr, { small: true });
