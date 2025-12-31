@@ -2,6 +2,15 @@ FROM node:18-alpine
 
 WORKDIR /app
 
+RUN apk add --no-cache \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-dejavu \
+    dumb-init
+
 COPY package*.json ./
 
 RUN npm ci --only=production
@@ -9,7 +18,5 @@ RUN npm ci --only=production
 COPY . .
 
 RUN mkdir -p resource/documentos resource/imagenes
-
-EXPOSE 3000
 
 CMD ["npm", "start"]
