@@ -2,14 +2,19 @@
   "name": "whatsapp-chatgpt-bot",
   "version": "1.0.0",
   "main": "bot.js",
+  "type": "module",
   "scripts": {
     "start": "node bot.js",
+    "dev": "node terminal.ignore.js",
     "clean": "rm -rf .wwebjs_auth && rm -rf .wwebjs_cache",
     "start:clean": "npm run clean && npm start"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
+    "mammoth": "^1.11.0",
     "openai": "^4.25.1",
     "qrcode-terminal": "^0.12.0",
+    "redis": "^5.10.0",
     "whatsapp-web.js": "^1.23.0"
   }
 }
