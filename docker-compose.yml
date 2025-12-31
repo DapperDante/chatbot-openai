@@ -8,6 +8,8 @@ services:
       - redis_data:/data
     command: redis-server --appendonly yes
     restart: unless-stopped
+    networks:
+      - app-network
     
   bot:
     image: "chatgpt_bot"
@@ -17,6 +19,12 @@ services:
     env_file:
       - .env
     restart: unless-stopped
+    networks:
+      - app-network
 
 volumes: 
   redis_data:
+
+networks:
+  app-network:
+    driver: bridge
