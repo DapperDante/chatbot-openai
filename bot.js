@@ -4,7 +4,12 @@ import { obtenerRespuestaIA } from "./core/ia.js";
 import { obtenerHistorial, guardarHistorial } from "./core/memoria.js";
 import { loggerSystemError } from "./config/logger.js";
 
-const client = new Client();
+const client = new Client({
+  puppeteer: {
+    headless: 'new',
+    args: ['--no-sandbox', '--disable-setuid-sandbox']
+  }
+});
 
 client.on("qr", qr => {
 	qrcode.generate(qr, { small: true });

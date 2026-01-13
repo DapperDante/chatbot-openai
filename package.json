@@ -7,8 +7,7 @@
     "start": "node bot.js",
     "dev": "node terminal.ignore.js",
     "clean": "rm -rf .wwebjs_auth && rm -rf .wwebjs_cache",
-    "start:clean": "npm run clean && npm start",
-    "build": "npx puppeteer browsers install chrome"
+    "start:clean": "npm run clean && npm start"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
