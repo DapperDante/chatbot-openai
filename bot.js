@@ -2,12 +2,9 @@ import { Client } from "whatsapp-web.js";
 import qrcode from "qrcode-terminal";
 import { obtenerRespuestaIA } from "./core/ia.js";
 import { obtenerHistorial, guardarHistorial } from "./core/memoria.js";
+import { loggerSystemError } from "./config/logger.js";
 
-const client = new Client({
-	puppeteer: {
-		headless: true,
-	},
-});
+const client = new Client();
 
 client.on("qr", qr => {
 	qrcode.generate(qr, { small: true });
@@ -16,6 +13,10 @@ client.on("qr", qr => {
 client.on("ready", async () => {
 	console.log("✅ Bot de WhatsApp conectado y funcionando");
 });
+
+client.on("auth_failure", () =>
+	loggerSystemError.error("Bot de whatsapp: Fallo en la autenticación")
+);
 
 client.on("message", async message => {
 	if (message.fromMe) return;
