@@ -7,6 +7,7 @@ import { loggerSystemError } from "./config/logger.js";
 const client = new Client({
 	puppeteer: {
 		headless: true,
+		executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || "/usr/bin/chromium-browser",
 		args: [
 			"--no-sandbox",
 			"--disable-setuid-sandbox",
