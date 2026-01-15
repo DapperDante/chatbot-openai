@@ -3,6 +3,7 @@ import "dotenv/config";
 export const PROYECT = {
 	ENV: process.env.NODE_ENV || "development",
 	PUPPETEER_EXECUTABLE_PATH: process.env.PUPPETEER_EXECUTABLE_PATH || '/usr/bin/chromium',
+	PATH_LOG: process.env.PATH_LOG || 'logs',
 }
 
 export const OPENAI = {
@@ -20,5 +21,3 @@ export const REDIS = {
 	EX_BLACKLIST: Number(process.env.REDIS_EXPIRE_BLACKLIST) || 86400,
 	HISTORY_LIMIT: Number(process.env.REDIS_HISTORY_LIMIT) || 10,
 };
-
-console.log(PROYECT, OPENAI, REDIS);
