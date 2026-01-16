@@ -22,7 +22,7 @@ const createBaseLogger = (level, filename) => {
 			})
 		);
 	if (PROYECT.ENV !== "development")
-		logger.add(new transports.File({ filename: `${PROYECT.PATH_LOG}/${filename}` }));
+		logger.add(new transports.File({ filename: `${PROYECT.PATH_VOLUME}/logs/${filename}` }));
 	return logger;
 };
 

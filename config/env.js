@@ -3,7 +3,7 @@ import "dotenv/config";
 export const PROYECT = {
 	ENV: process.env.NODE_ENV || "development",
 	PUPPETEER_EXECUTABLE_PATH: process.env.PUPPETEER_EXECUTABLE_PATH || '/usr/bin/chromium',
-	PATH_LOG: process.env.PATH_LOG || 'logs',
+	PATH_VOLUME: process.env.PATH_VOLUME || 'volume',
 }
 
 export const OPENAI = {

@@ -1,25 +1,25 @@
-import { Client } from "whatsapp-web.js";
+import pkg from "whatsapp-web.js";
+const { Client, LocalAuth } = pkg;
 import qrcode from "qrcode-terminal";
 import { obtenerRespuestaIA } from "./core/ia.js";
 import { obtenerHistorial, guardarHistorial } from "./core/historial.js";
-import { registrarPeticion, estaEnBlacklist, tieneRegistro, agregarABlacklist } from "./core/rate-limit.js";
+import {
+	registrarPeticion,
+	estaEnBlacklist,
+	tieneRegistro,
+	agregarABlacklist,
+} from "./core/rate-limit.js";
 import { loggerSystemError } from "./config/logger.js";
 import { PROYECT } from "./config/env.js";
 
 const client = new Client({
+	authStrategy: new LocalAuth({
+		dataPath: `${PROYECT.PATH_VOLUME}/.wwebjs_auth`
+	}),
 	puppeteer: {
 		executablePath: PROYECT.PUPPETEER_EXECUTABLE_PATH,
 		headless: true,
-		args: [
-			"--no-sandbox",
-			"--disable-setuid-sandbox",
-			"--disable-dev-shm-usage",
-			"--disable-accelerated-2d-canvas",
-			"--no-first-run",
-			"--no-zygote",
-			"--single-process",
-			"--disable-gpu",
-		],
+		args: ["--no-sandbox", "--disable-setuid-sandbox"],
 	},
 	webVersionCache: {
 		type: "remote",
@@ -42,13 +42,15 @@ client.on("auth_failure", () => {
 client.on("message", async message => {
 	if (message.fromMe) return;
 	try {
-		if(await estaEnBlacklist(message.from)) {
+		if (await estaEnBlacklist(message.from)) {
 			await message.reply("Lo siento, estás en la lista negra y no puedes usar el bot.");
 			return;
 		}
-		if(await tieneRegistro(message.from)){
+		if (await tieneRegistro(message.from)) {
 			await agregarABlacklist(message.from);
-			await message.reply("Has excedido el límite de uso permitido y has sido agregado a la lista negra.");
+			await message.reply(
+				"Has excedido el límite de uso permitido y has sido agregado a la lista negra.",
+			);
 			return;
 		}
 		await registrarPeticion(message.from);
