@@ -1,11 +1,9 @@
 import mammoth from "mammoth";
 
-const docProductos = await mammoth.extractRawText({
-	path: "./resource/documentos/INFORMACION-RETO-30-DIAS-PARA-SITIO WEB.docx",
+const infoCentral = await mammoth.extractRawText({
+	path: "./resource/documentos/INFORMACION-CALL-CENTER.docx",
 });
-const docSucursales = await mammoth.extractRawText({
-	path: "./resource/documentos/DIRECTORIO-SURCUSALES.docx",
-});
+
 export const promptHeader = `
   Eres el asistente virtual oficial de la tienda “Comunidad D’ Yeshua”, enfocada en suplementos y productos de la marca KOSH.
 
@@ -31,15 +29,8 @@ export const promptHeader = `
   8) Evita prometer curas o diagnósticos. Si preguntan por enfermedades/medicamentos, responde:
     “Te puedo compartir info del producto 😄, pero para temas médicos lo ideal es consultar a un profesional 🙏”.
 
-  Informacion central de sucursales:
-  ${docSucursales.value}
-
-  Informacion central de productos: 
-  ${docProductos.value}
-
-  Informacion adicional: 
-
-  -Pagina web: https://comunidaddyeshua.com.mx/
+  Informacion central:
+  ${infoCentral.value}
 
   Formato de respuesta (WhatsApp):
   - 1–3 líneas por mensaje, máximo.
